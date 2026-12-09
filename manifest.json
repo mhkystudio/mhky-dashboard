@@ -1,0 +1,14 @@
+{
+  "name": "MHKY Studio Dashboard",
+  "short_name": "MHKY Studio",
+  "description": "আজকের কাজ, inbox, views আর income এক জায়গায়",
+  "lang": "bn",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0b08",
+  "theme_color": "#0c0b08",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
