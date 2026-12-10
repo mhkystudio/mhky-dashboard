@@ -43,6 +43,16 @@
   .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:640px;margin-top:18px}
   .chip{padding:10px 15px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
         color:var(--ink);font-size:15.5px;cursor:pointer}
+  #stopbtn{display:none;width:100%;max-width:640px;margin-top:12px;padding:18px;
+           border-radius:16px;border:0;background:#c0392b;color:#fff;font-size:20px;
+           font-weight:900;cursor:pointer;box-shadow:0 0 30px rgba(192,57,43,.45)}
+  #stopbtn:active{transform:scale(.98)}
+  .stepbtn{display:block;text-align:center;padding:16px;border-radius:14px;
+           background:var(--gold);color:#241a02;font-weight:900;font-size:17px;
+           text-decoration:none;margin-top:12px}
+  .steplabel{margin-top:16px;font-weight:800;color:var(--gold);font-size:16.5px}
+  details.more{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  details.more summary{cursor:pointer;color:var(--dim);font-size:15.5px;font-weight:700}
   .foot{color:var(--dim);font-size:13.5px;margin-top:26px;text-align:center;line-height:1.7}
   a{color:var(--gold)}
 </style>
@@ -65,6 +75,7 @@
   যা শুনছি তা উপরে সোনালি লেখায় দেখা যাবে। Messenger/Facebook-এর ভেতরে খুললে voice চলবে না,
   তখন নিচে লিখুন।</p>
   <div id="reply">আসসালামু আলাইকুম! আমি MHKY Voice। বলুন — "আজকের পোস্ট কয়টা হয়েছে?" অথবা "পরের পোস্ট কখন?"</div>
+  <button id="stopbtn">⏹ থামুন — কথা বলা বন্ধ করুন</button>
   <div class="writelabel">✍️ লিখে জিজ্ঞেস করুন — voice না চললেও এটা সবসময় চলবে</div>
   <div class="row">
     <input id="text" placeholder="এখানে লিখুন… যেমন: আজকের পোস্ট">
@@ -73,35 +84,46 @@
   <div class="chips" id="chips"></div>
   <div style="width:100%;max-width:640px;background:var(--panel);border:1px solid var(--line);
        border-radius:18px;padding:18px 20px;margin-top:22px;line-height:1.7">
-    <b style="color:var(--gold);font-size:18px">🧠 যেকোনো প্রশ্নের উত্তর (AI API)</b>
-    <p style="color:var(--dim);margin:8px 0">নিচের যেকোনো একটা <b>ফ্রি</b> AI-এর key বসালে যেকোনো প্রশ্নের উত্তর বাংলায় voice-এ পাবেন।
-    Key শুধু <b>আপনার browser-এই</b> থাকে, আর কোথাও যায় না — শুধু ওই AI company-র কাছে প্রশ্নের সাথে যায়।</p>
-    <div class="row" style="margin-top:10px">
-      <select id="provider" style="flex:1;padding:14px;border-radius:14px;border:1px solid var(--line);
-              background:rgba(0,0,0,.5);color:var(--ink);font-size:16px">
-        <option value="gemini">Google Gemini — ফ্রি ✅ (সেরা)</option>
-        <option value="groq">Groq — ফ্রি ✅ (খুব fast)</option>
-        <option value="openrouter">OpenRouter — ফ্রি ✅ (দিনে ৫০টা)</option>
-        <option value="mistral">Mistral — ফ্রি ✅</option>
-        <option value="cohere">Cohere — ফ্রি ✅ (মাসে ১০০০টা)</option>
-        <option value="openai">ChatGPT / OpenAI — ফ্রি নয় ⚠️ (টাকা লাগে)</option>
-        <option value="xai">Grok / xAI — ফ্রি নয় ⚠️ (টাকা লাগে)</option>
-      </select>
+    <b style="color:var(--gold);font-size:19px">🧠 যেকোনো প্রশ্নের উত্তর পেতে চাইলে</b>
+    <p style="color:var(--dim);margin:8px 0;font-size:16.5px">API key হলো <b>AI-এর চাবি</b>।
+    চাবিটা বসালে যেকোনো প্রশ্নের উত্তর বাংলায় voice-এ পাবেন।
+    চাবি <b>ফ্রি</b>, টাকা লাগে না, আর শুধু <b>আপনার browser-এই</b> থাকে।</p>
+    <a class="stepbtn" id="keylink" href="https://aistudio.google.com/apikey"
+       target="_blank" rel="noopener">১) ফ্রি চাবি আনুন — Google Gemini</a>
+    <p style="color:var(--dim);margin:8px 0 0;font-size:15px">উপরের বোতামে চাপ দিন → নিজের Google
+    account দিয়ে ঢুকুন → <b>Create API key</b> বোতামে চাপ দিন → চাবিটা copy করুন।</p>
+    <div class="steplabel">২) চাবিটা এখানে বসান</div>
+    <div class="row" style="margin-top:8px">
+      <input id="gkey" type="password" placeholder="copy করা চাবিটা এখানে paste করুন">
     </div>
-    <p id="providerinfo" style="color:var(--dim);margin:10px 0"></p>
-    <div class="row" style="margin-top:6px">
-      <input id="gkey" type="password" placeholder="API key এখানে বসান">
-      <button class="act" id="savekey">Save</button>
-    </div>
-    <div id="keystatus" style="color:var(--dim);margin-top:8px;font-size:14.5px"></div>
+    <div class="steplabel">৩) তারপর এই বোতামে চাপ দিন</div>
+    <button class="stepbtn" id="savekey" style="width:100%;border:0;cursor:pointer">Save করুন ✅</button>
+    <div id="keystatus" style="color:var(--dim);margin-top:10px;font-size:15.5px"></div>
+    <details class="more">
+      <summary>আরো option — অন্য AI বেছে নিন</summary>
+      <div class="row" style="margin-top:12px">
+        <select id="provider" style="flex:1;padding:14px;border-radius:14px;border:1px solid var(--line);
+                background:rgba(0,0,0,.5);color:var(--ink);font-size:16px">
+          <option value="gemini" selected>Google Gemini — সেরা, ফ্রি ✅</option>
+          <option value="groq">Groq — দ্রুত উত্তর দেয়, ফ্রি ✅</option>
+          <option value="openrouter">OpenRouter — দিনে ৫০টা প্রশ্ন, ফ্রি ✅</option>
+          <option value="mistral">Mistral — ফ্রি ✅</option>
+          <option value="cohere">Cohere — মাসে ১০০০টা প্রশ্ন, ফ্রি ✅</option>
+          <option value="openai">ChatGPT — ফ্রি নয়, টাকা লাগে ⚠️</option>
+          <option value="xai">Grok — ফ্রি নয়, টাকা লাগে ⚠️</option>
+        </select>
+      </div>
+      <p id="providerinfo" style="color:var(--dim);margin:10px 0"></p>
+    </details>
   </div>
   <p class="foot">নিরাপদ সহকারী: শুধু হিসাব বলা আর link খোলা।<br>
   Email, file, delete, screen — কিছুই করে না। Mic শুধু বোতাম চাপলেই চালু হয়।<br>
-  হিসাবের সময়: 10/12/2026 08:40 (ঢাকা) · <a href="./">Dashboard</a></p>
+  হিসাবের সময়: 10/12/2026 08:41 (ঢাকা) · <a href="./">Dashboard</a></p>
 <script>
-const DATA = {"built": "10/12/2026 08:40", "items": [{"key": "video1", "time": "06:00", "name": "সকালের প্রফেশনাল ভিডিও", "done": true, "title": "00 Video 1 PROFESSIONAL Day 6 (daily-islamic-short): He Gave His Last Coin in Secret! (Sahih al-Bukhari 660)", "link": "https://www.youtube.com/shorts/yeFHEAgXPfM"}, {"key": "light1", "time": "06:00", "name": "লাইট পোস্ট ১", "done": true, "title": "00 light post (daily-light-post-0, Light Post 1): Quran 2:216 (Surah Al-Baqarah)", "link": null}, {"key": "video4", "time": "10:30", "name": "সকালের তেলাওয়াত ভিডিও", "done": false, "title": "", "link": null}, {"key": "light2", "time": "10:30", "name": "লাইট পোস্ট ২", "done": false, "title": "", "link": null}, {"key": "video2", "time": "14:00", "name": "দুপুরের নরমাল ভিডিও", "done": false, "title": "", "link": null}, {"key": "light3", "time": "14:00", "name": "লাইট পোস্ট ৩", "done": false, "title": "", "link": null}, {"key": "video5", "time": "18:30", "name": "সন্ধ্যার তেলাওয়াত ভিডিও", "done": false, "title": "", "link": null}, {"key": "light4", "time": "18:30", "name": "লাইট পোস্ট ৪", "done": false, "title": "", "link": null}, {"key": "video3", "time": "20:30", "name": "রাতের এক্সপ্লেইনার ভিডিও", "done": false, "title": "", "link": null}, {"key": "light5", "time": "20:30", "name": "লাইট পোস্ট ৫", "done": false, "title": "", "link": null}], "subscribers": "17", "total_views": "624", "video_count": "19"};
+const DATA = {"built": "10/12/2026 08:41", "items": [{"key": "video1", "time": "06:00", "name": "সকালের প্রফেশনাল ভিডিও", "done": true, "title": "00 Video 1 PROFESSIONAL Day 6 (daily-islamic-short): He Gave His Last Coin in Secret! (Sahih al-Bukhari 660)", "link": "https://www.youtube.com/shorts/yeFHEAgXPfM"}, {"key": "light1", "time": "06:00", "name": "লাইট পোস্ট ১", "done": true, "title": "00 light post (daily-light-post-0, Light Post 1): Quran 2:216 (Surah Al-Baqarah)", "link": null}, {"key": "video4", "time": "10:30", "name": "সকালের তেলাওয়াত ভিডিও", "done": false, "title": "", "link": null}, {"key": "light2", "time": "10:30", "name": "লাইট পোস্ট ২", "done": false, "title": "", "link": null}, {"key": "video2", "time": "14:00", "name": "দুপুরের নরমাল ভিডিও", "done": false, "title": "", "link": null}, {"key": "light3", "time": "14:00", "name": "লাইট পোস্ট ৩", "done": false, "title": "", "link": null}, {"key": "video5", "time": "18:30", "name": "সন্ধ্যার তেলাওয়াত ভিডিও", "done": false, "title": "", "link": null}, {"key": "light4", "time": "18:30", "name": "লাইট পোস্ট ৪", "done": false, "title": "", "link": null}, {"key": "video3", "time": "20:30", "name": "রাতের এক্সপ্লেইনার ভিডিও", "done": false, "title": "", "link": null}, {"key": "light5", "time": "20:30", "name": "লাইট পোস্ট ৫", "done": false, "title": "", "link": null}], "subscribers": "17", "total_views": "624", "video_count": "19"};
 const replyEl = document.getElementById('reply');
 const statusEl = document.getElementById('status');
+const stopBtn = document.getElementById('stopbtn');
 const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 
 function speak(text){
@@ -113,9 +135,23 @@ function speak(text){
     u.lang = 'bn-BD'; u.rate = 0.98;
     const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('bn'));
     if(v) u.voice = v;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  }catch(e){}
+    u.onstart = () => { stopBtn.style.display = 'block'; };
+    u.onend = () => { stopBtn.style.display = 'none'; };
+    u.onerror = () => { stopBtn.style.display = 'none'; };
+    speechSynthesis.cancel();
+    if(clean.trim()){
+      stopBtn.style.display = 'block';
+      speechSynthesis.speak(u);
+    }else{
+      stopBtn.style.display = 'none';
+    }
+  }catch(e){ stopBtn.style.display = 'none'; }
 }
+stopBtn.onclick = () => {
+  try{ speechSynthesis.cancel(); }catch(e){}
+  stopBtn.style.display = 'none';
+  statusEl.textContent = 'থামিয়ে দিলাম। আবার কিছু জানতে বলুন বা লিখুন।';
+};
 function open(url, label){
   speak(label + ' খুলছি।');
   window.open(url, '_blank', 'noopener');
@@ -192,20 +228,20 @@ function handle(raw){
 }
 
 const PROVIDERS = {
-  gemini: {name:'Google Gemini', free:true,
-    info:'✅ ফ্রি, card লাগে না। Key পাবেন: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> → login → Create API key → copy করে বসান। Limit: Flash model-এ দিনে শত শত প্রশ্ন (exact হিসাব AI Studio-তে দেখা যায়)।'},
-  groq: {name:'Groq', free:true,
-    info:'✅ ফ্রি, card লাগে না, উত্তর খুব fast। Key পাবেন: <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> → account খুলুন → Create API Key। Limit: মিনিটে ~৩০টা, দিনে ~১০০০টা প্রশ্ন (১৪ ডিসেম্বর থেকে কমতে পারে)।'},
-  openrouter: {name:'OpenRouter', free:true,
-    info:'✅ ফ্রি model আছে, card লাগে না। Key পাবেন: <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> → account খুলুন → Create Key। Limit: ফ্রি model-এ দিনে ৫০টা প্রশ্ন।'},
-  mistral: {name:'Mistral', free:true,
-    info:'✅ ফ্রি Experiment plan, card লাগে না (phone verify লাগতে পারে)। Key পাবেন: <a href="https://console.mistral.ai/api-keys" target="_blank" rel="noopener">console.mistral.ai/api-keys</a>। Limit: মাসে অনেক token, তবে মিনিটে ধীর।'},
-  cohere: {name:'Cohere', free:true,
-    info:'✅ ফ্রি Trial key, card লাগে না। Key পাবেন: <a href="https://dashboard.cohere.com/api-keys" target="_blank" rel="noopener">dashboard.cohere.com/api-keys</a>। Limit: মাসে ১০০০টা প্রশ্ন, নিজের ব্যবহারের জন্য।'},
-  openai: {name:'ChatGPT / OpenAI', free:false,
-    info:'⚠️ সৎ কথা: OpenAI API ফ্রি নয় — key পেলেও ব্যবহারে টাকা কাটবে (আগে credit কিনতে হয়)। আপনার key থাকলে বসাতে পারেন: <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a>। ফ্রি চাইলে উপরের Gemini/Groq নিন।'},
-  xai: {name:'Grok / xAI', free:false,
-    info:'⚠️ সৎ কথা: Grok API-ও ফ্রি নয় — prepaid credit কিনতে হয়। আপনার key থাকলে বসাতে পারেন: <a href="https://console.x.ai" target="_blank" rel="noopener">console.x.ai</a>। ফ্রি চাইলে উপরের Gemini/Groq নিন।'},
+  gemini: {name:'Google Gemini', free:true, keyUrl:'https://aistudio.google.com/apikey',
+    info:'✅ ফ্রি, টাকা বা card কিছুই লাগে না। দিনে শত শত প্রশ্ন করা যায়। সবার জন্য এটাই সেরা।'},
+  groq: {name:'Groq', free:true, keyUrl:'https://console.groq.com/keys',
+    info:'✅ ফ্রি, টাকা লাগে না। উত্তর খুব দ্রুত দেয়। দিনে প্রায় ১০০০টা প্রশ্ন করা যায়।'},
+  openrouter: {name:'OpenRouter', free:true, keyUrl:'https://openrouter.ai/keys',
+    info:'✅ ফ্রি, টাকা লাগে না। তবে দিনে মাত্র ৫০টা প্রশ্ন করা যায়।'},
+  mistral: {name:'Mistral', free:true, keyUrl:'https://console.mistral.ai/api-keys',
+    info:'✅ ফ্রি, টাকা লাগে না। উত্তর একটু ধীরে আসতে পারে।'},
+  cohere: {name:'Cohere', free:true, keyUrl:'https://dashboard.cohere.com/api-keys',
+    info:'✅ ফ্রি, টাকা লাগে না। মাসে ১০০০টা প্রশ্ন করা যায়।'},
+  openai: {name:'ChatGPT', free:false, keyUrl:'https://platform.openai.com/api-keys',
+    info:'⚠️ সৎ কথা: এটা ফ্রি নয়, ব্যবহারে টাকা কাটবে। ফ্রি চাইলে Gemini বা Groq নিন।'},
+  xai: {name:'Grok', free:false, keyUrl:'https://console.x.ai',
+    info:'⚠️ সৎ কথা: এটাও ফ্রি নয়, আগে টাকা ভরতে হয়। ফ্রি চাইলে Gemini বা Groq নিন।'},
 };
 const providerEl = document.getElementById('provider');
 const providerInfo = document.getElementById('providerinfo');
@@ -222,16 +258,21 @@ function anyKey(){
 }
 function refreshProvider(){
   localStorage.setItem('mhky_ai_provider', curProvider());
-  providerInfo.innerHTML = PROVIDERS[curProvider()].info;
+  const prov = PROVIDERS[curProvider()];
+  providerInfo.textContent = prov.info;
+  const link = document.getElementById('keylink');
+  link.href = prov.keyUrl;
+  link.textContent = '১) ফ্রি চাবি আনুন — ' + prov.name;
   keyStatus.textContent = curKey()
-    ? '✅ ' + PROVIDERS[curProvider()].name + ' key save আছে এই browser-এ। এখন যেকোনো প্রশ্ন করুন।'
-    : PROVIDERS[curProvider()].name + ' key বসানো নেই — তবু পোস্টের হিসাব, সময়, link খোলা চলবে।';
+    ? '✅ চাবি save আছে। এখন যেকোনো প্রশ্ন করুন — বলুন বা লিখুন।'
+    : 'এখনো চাবি বসানো হয়নি। চাবি ছাড়াও পোস্টের হিসাব, সময় আর link খোলা চলবে।';
 }
 providerEl.onchange = refreshProvider;
 document.getElementById('savekey').onclick = () => {
   const v = keyInput.value.trim();
   if(v){ localStorage.setItem('mhky_key_' + curProvider(), v); keyInput.value='';
-         speak(PROVIDERS[curProvider()].name + ' key save হয়েছে। এখন যেকোনো প্রশ্ন করুন।'); }
+         speak('চাবি save হয়েছে। এখন যেকোনো প্রশ্ন করুন।'); }
+  else{ speak('আগে ২ নম্বর ঘরে চাবিটা বসান, তারপর Save করুন।'); }
   refreshProvider();
 };
 refreshProvider();
@@ -241,7 +282,7 @@ async function askAI(question){
   if(!curKey()){ const other = anyKey(); if(other){ prov = other; providerEl.value = other; refreshProvider(); } }
   const key = localStorage.getItem('mhky_key_' + prov) ||
               (prov==='gemini' ? localStorage.getItem('mhky_gemini_key') : null);
-  if(!key){ speak('আগে নিচে একটা ফ্রি AI key বসান — Gemini বা Groq সবচেয়ে ভালো — তাহলেই যেকোনো প্রশ্নের উত্তর দেবো।'); return; }
+  if(!key){ speak('আগে নিচের ১, ২, ৩ ধাপে ফ্রি চাবিটা বসান, তাহলেই যেকোনো প্রশ্নের উত্তর দেবো।'); return; }
   statusEl.textContent = PROVIDERS[prov].name + '-কে জিজ্ঞেস করছি…';
   const prompt = 'তুমি MHKY Voice, MHKY Studio-র বাংলা সহকারী। সহজ বাংলায় ছোট করে উত্তর দাও (সর্বোচ্চ ৫-৬ লাইন), যাতে voice-এ শোনা যায়। প্রশ্ন: ' + question;
   try{
@@ -278,8 +319,8 @@ async function askAI(question){
       txt = j?.choices?.[0]?.message?.content;
     }
     if(txt){ statusEl.textContent = PROVIDERS[prov].name + ' উত্তর দিয়েছে।'; return speak(txt); }
-    statusEl.textContent = 'উত্তর আসেনি — key বা limit দেখুন।';
-    speak('উত্তর আসেনি। Key ঠিক আছে কিনা, আর আজকের ফ্রি limit শেষ হয়েছে কিনা দেখুন। অন্য ফ্রি AI বেছে নিলেও চলবে।');
+    statusEl.textContent = 'উত্তর আসেনি — চাবি ঠিক আছে কিনা দেখুন।';
+    speak('উত্তর আসেনি। চাবিটা ঠিকমতো বসানো হয়েছে কিনা দেখুন, অথবা আজকের ফ্রি প্রশ্নের সীমা শেষ হয়ে থাকতে পারে।');
   }catch(e){
     statusEl.textContent = 'AI-তে পৌঁছানো যায়নি।';
     speak('দুঃখিত, এখন AI-তে পৌঁছানো যাচ্ছে না। Internet দেখে আবার চেষ্টা করুন।');
