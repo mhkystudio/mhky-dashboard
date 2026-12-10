@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mhky-version" content="20261210085035">
+<meta name="mhky-version" content="20261210090052">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -60,7 +60,12 @@
            border-radius:16px;border:0;background:#c0392b;color:#fff;font-size:20px;
            font-weight:900;cursor:pointer;box-shadow:0 8px 34px rgba(192,57,43,.65)}
   #stopbtn:active{transform:translateX(-50%) scale(.98)}
-  #toast{display:none;position:fixed;bottom:92px;left:50%;transform:translateX(-50%);
+  #playbtn{display:none;position:fixed;bottom:92px;left:50%;transform:translateX(-50%);
+           width:min(640px,calc(100% - 36px));z-index:65;padding:18px;
+           border-radius:16px;border:0;background:var(--gold);color:#241a02;font-size:20px;
+           font-weight:900;cursor:pointer;box-shadow:0 8px 34px rgba(232,199,102,.55)}
+  #playbtn:active{transform:translateX(-50%) scale(.98)}
+  #toast{display:none;position:fixed;bottom:176px;left:50%;transform:translateX(-50%);
          z-index:70;background:#14532d;color:#fff;padding:14px 22px;border-radius:14px;
          font-size:17px;font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.5);
          max-width:calc(100% - 36px);text-align:center}
@@ -99,9 +104,12 @@
   প্রথমবার mic-এর permission চাইলে <b style="color:var(--gold)">Allow</b> চাপুন।
   Voice শুধু <b>Chrome browser</b>-এ চলে; Messenger/Facebook-এর ভেতরে খুললে নিচে লিখুন।
   Chrome-এর voice service পাওয়া না গেলে নিজে থেকে <b>recording পদ্ধতিতে</b> যাবে —
-  তখন কথা record হয়ে আপনার save করা <b>Gemini চাবি</b> দিয়ে লেখায় বদলে উত্তর দেবে।</p>
+  তখন কথা record হয়ে আপনার save করা <b>Gemini চাবি</b> দিয়ে লেখায় বদলে উত্তর দেবে।
+  Browser-এ <b>বাংলা voice না থাকলে</b> উত্তরটাও ওই Gemini চাবি দিয়েই voice বানিয়ে শোনাবে;
+  চাবি না থাকলে উত্তর উপরে লেখা থাকবে।</p>
   <div id="reply">আসসালামু আলাইকুম! আমি MHKY Voice। বলুন — "আজকের পোস্ট কয়টা হয়েছে?" অথবা "পরের পোস্ট কখন?"</div>
   <button id="stopbtn">⏹ থামুন — কথা বলা বন্ধ করুন</button>
+  <button id="playbtn">▶ উত্তর শুনুন</button>
   <div id="toast" role="status"></div>
   <div class="writelabel">✍️ লিখে জিজ্ঞেস করুন — voice না চললেও এটা সবসময় চলবে</div>
   <div class="row">
@@ -145,10 +153,10 @@
   </div>
   <p class="foot">নিরাপদ সহকারী: শুধু হিসাব বলা আর link খোলা।<br>
   Email, file, delete, screen — কিছুই করে না। Mic শুধু বোতাম চাপলেই চালু হয়।<br>
-  হিসাবের সময়: 10/12/2026 08:50 (ঢাকা) · version 20261210085035 · <a href="./">Dashboard</a></p>
+  হিসাবের সময়: 10/12/2026 09:00 (ঢাকা) · version 20261210090052 · <a href="./">Dashboard</a></p>
 <script>
-const DATA = {"built": "10/12/2026 08:50", "items": [{"key": "video1", "time": "06:00", "name": "সকালের প্রফেশনাল ভিডিও", "done": true, "title": "00 Video 1 PROFESSIONAL Day 6 (daily-islamic-short): He Gave His Last Coin in Secret! (Sahih al-Bukhari 660)", "link": "https://www.youtube.com/shorts/yeFHEAgXPfM"}, {"key": "light1", "time": "06:00", "name": "লাইট পোস্ট ১", "done": true, "title": "00 light post (daily-light-post-0, Light Post 1): Quran 2:216 (Surah Al-Baqarah)", "link": null}, {"key": "video4", "time": "10:30", "name": "সকালের তেলাওয়াত ভিডিও", "done": false, "title": "", "link": null}, {"key": "light2", "time": "10:30", "name": "লাইট পোস্ট ২", "done": false, "title": "", "link": null}, {"key": "video2", "time": "14:00", "name": "দুপুরের নরমাল ভিডিও", "done": false, "title": "", "link": null}, {"key": "light3", "time": "14:00", "name": "লাইট পোস্ট ৩", "done": false, "title": "", "link": null}, {"key": "video5", "time": "18:30", "name": "সন্ধ্যার তেলাওয়াত ভিডিও", "done": false, "title": "", "link": null}, {"key": "light4", "time": "18:30", "name": "লাইট পোস্ট ৪", "done": false, "title": "", "link": null}, {"key": "video3", "time": "20:30", "name": "রাতের এক্সপ্লেইনার ভিডিও", "done": false, "title": "", "link": null}, {"key": "light5", "time": "20:30", "name": "লাইট পোস্ট ৫", "done": false, "title": "", "link": null}], "subscribers": "17", "total_views": "624", "video_count": "19"};
-const VERSION = '20261210085035';
+const DATA = {"built": "10/12/2026 09:00", "items": [{"key": "video1", "time": "06:00", "name": "সকালের প্রফেশনাল ভিডিও", "done": true, "title": "00 Video 1 PROFESSIONAL Day 6 (daily-islamic-short): He Gave His Last Coin in Secret! (Sahih al-Bukhari 660)", "link": "https://www.youtube.com/shorts/yeFHEAgXPfM"}, {"key": "light1", "time": "06:00", "name": "লাইট পোস্ট ১", "done": true, "title": "00 light post (daily-light-post-0, Light Post 1): Quran 2:216 (Surah Al-Baqarah)", "link": null}, {"key": "video4", "time": "10:30", "name": "সকালের তেলাওয়াত ভিডিও", "done": false, "title": "", "link": null}, {"key": "light2", "time": "10:30", "name": "লাইট পোস্ট ২", "done": false, "title": "", "link": null}, {"key": "video2", "time": "14:00", "name": "দুপুরের নরমাল ভিডিও", "done": false, "title": "", "link": null}, {"key": "light3", "time": "14:00", "name": "লাইট পোস্ট ৩", "done": false, "title": "", "link": null}, {"key": "video5", "time": "18:30", "name": "সন্ধ্যার তেলাওয়াত ভিডিও", "done": false, "title": "", "link": null}, {"key": "light4", "time": "18:30", "name": "লাইট পোস্ট ৪", "done": false, "title": "", "link": null}, {"key": "video3", "time": "20:30", "name": "রাতের এক্সপ্লেইনার ভিডিও", "done": false, "title": "", "link": null}, {"key": "light5", "time": "20:30", "name": "লাইট পোস্ট ৫", "done": false, "title": "", "link": null}], "subscribers": "17", "total_views": "624", "video_count": "19"};
+const VERSION = '20261210090052';
 // Cache-busting: নতুন version বের হলে পুরোনো cached page-এ আটকে থাকবেন না।
 (async () => {
   try{
@@ -171,9 +179,13 @@ function showToast(msg){
 const replyEl = document.getElementById('reply');
 const statusEl = document.getElementById('status');
 const stopBtn = document.getElementById('stopbtn');
+const playBtn = document.getElementById('playbtn');
 const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 
 let lastInputVoice = false, loopOn = true, permState = 'unknown', lastError = '';
+let lastTtsError = '', lastTranscription = 'এখনো হয়নি';
+let ttsSeq = 0, ttsWatchdog = null, ttsStartWatchdog = null, ttsKeepAlive = null;
+let currentAudio = null, currentAudioUrl = '', currentAudioDone = null;
 const history = [];
 const SYS_PROMPT = 'তুমি MHKY Voice, MHKY Studio-র বাংলা সহকারী। আগের কথোপকথন মনে রেখে ' +
   'সহজ বাংলায় ছোট করে উত্তর দাও (সর্বোচ্চ ৫-৬ লাইন), যাতে voice-এ শোনা যায়।';
@@ -186,55 +198,389 @@ function browserName(){
   if(/Safari/.test(ua)) return 'Safari';
   return 'অন্য browser';
 }
+function voiceInfo(){
+  if(!('speechSynthesis' in window)) return {count:0, bnVoice:null};
+  const voices = speechSynthesis.getVoices() || [];
+  return {count:voices.length,
+          bnVoice:voices.find(v => v.lang && v.lang.toLowerCase().startsWith('bn')) || null};
+}
 function diag(){
   const el = document.getElementById('diag');
   if(!el) return;
   const sr = (window.SpeechRecognition || window.webkitSpeechRecognition) ? 'আছে' : 'নেই';
   const perm = {granted:'Allow করা আছে', denied:'বন্ধ (Block)', prompt:'এখনো জিজ্ঞেস করেনি',
                 unknown:'জানা যায়নি'}[permState] || permState;
+  const vi = voiceInfo();
   el.textContent = 'Browser: ' + browserName() + ' · Voice শোনার সুবিধা: ' + sr +
                    ' · Mic permission: ' + perm +
+                   ' · Browser voice: ' + bn(vi.count) + 'টা, বাংলা voice ' +
+                   (vi.bnVoice ? 'আছে' : 'নাই') +
+                   ' · শেষ TTS সমস্যা: ' + (lastTtsError || 'নাই') +
+                   ' · শেষ কথা বোঝা: ' + lastTranscription +
                    (lastError ? ' · শেষ সমস্যা: ' + lastError : '') +
                    ' — সমস্যা হলে এই লেখাটা Muse-কে পাঠান।';
 }
 
-function speak(text, loop){
-  replyEl.textContent = text;
-  try{
-    const clean = text.replace(/https?:\/\/\S+/g,'')
-                      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'');
-    const u = new SpeechSynthesisUtterance(clean);
-    u.lang = 'bn-BD'; u.rate = 0.98;
-    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('bn'));
-    if(v) u.voice = v;
-    u.onstart = () => { stopBtn.style.display = 'block'; };
-    u.onend = () => {
-      stopBtn.style.display = 'none';
-      if(loop && loopOn && lastInputVoice && !toggleOn){
-        statusEl.textContent = 'আবার শুনছি… পরের প্রশ্ন বলুন। শেষ হলে বলুন বোতাম আবার চাপুন।';
-        setTimeout(() => {
-          if(!toggleOn && loopOn && lastInputVoice){
-            toggleOn = true; finalText = ''; startVoiceInput();
-          }
-        }, 700);
-      }
-    };
-    u.onerror = () => { stopBtn.style.display = 'none'; };
-    speechSynthesis.cancel();
-    if(clean.trim()){
-      stopBtn.style.display = 'block';
-      speechSynthesis.speak(u);
-    }else{
-      stopBtn.style.display = 'none';
-    }
-  }catch(e){ stopBtn.style.display = 'none'; }
+function cleanSpeechText(text){
+  return text.replace(/https?:\/\/\S+/g,'')
+             .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'')
+             .replace(/\s+/g,' ').trim();
 }
+function clearTtsTimers(){
+  clearTimeout(ttsWatchdog); clearTimeout(ttsStartWatchdog);
+  clearInterval(ttsKeepAlive);
+  ttsWatchdog = ttsStartWatchdog = ttsKeepAlive = null;
+}
+function hideSpeechButtons(){
+  stopBtn.style.display = 'none';
+  playBtn.style.display = 'none';
+}
+function finishSpeaking(seq, loop){
+  if(seq !== ttsSeq) return;
+  clearTtsTimers();
+  hideSpeechButtons();
+  if(loop && loopOn && lastInputVoice && !toggleOn){
+    statusEl.textContent = 'আবার শুনছি… পরের প্রশ্ন বলুন। শেষ হলে বলুন বোতাম আবার চাপুন।';
+    setTimeout(() => {
+      if(seq === ttsSeq && !toggleOn && loopOn && lastInputVoice){
+        toggleOn = true; finalText = ''; startVoiceInput();
+      }
+    }, 700);
+  }
+}
+function stopAllSpeech(){
+  ttsSeq++;
+  clearTtsTimers();
+  try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+  if(currentAudio){
+    try{ currentAudio.pause(); }catch(e){}
+    try{ currentAudio.removeAttribute('src'); currentAudio.load(); }catch(e){}
+  }
+  if(currentAudioDone){
+    const done = currentAudioDone;
+    currentAudioDone = null;
+    done('stopped');
+  }
+  if(currentAudioUrl){ URL.revokeObjectURL(currentAudioUrl); currentAudioUrl = ''; }
+  currentAudio = null;
+  hideSpeechButtons();
+}
+playBtn.onclick = async () => {
+  if(!currentAudio) return;
+  try{
+    await currentAudio.play();
+    playBtn.style.display = 'none';
+    stopBtn.style.display = 'block';
+    statusEl.textContent = '🔊 বলছি… থামাতে লাল বোতাম চাপুন।';
+  }catch(e){
+    lastTtsError = 'Audio play হয়নি: ' + ((e && e.name) || 'error');
+    diag();
+    statusEl.textContent = 'Voice চালানো যায়নি — উত্তর উপরে লেখা আছে।';
+  }
+};
 stopBtn.onclick = () => {
   lastInputVoice = false;
-  try{ speechSynthesis.cancel(); }catch(e){}
-  stopBtn.style.display = 'none';
+  stopAllSpeech();
   statusEl.textContent = 'থামিয়ে দিলাম। আবার কিছু জানতে বলুন বা লিখুন।';
 };
+
+function chunkSpeechText(text, maxLen){
+  const parts = text.match(/[^।.!?\n]+[।.!?]?/g) || [text];
+  const chunks = [];
+  let cur = '';
+  for(const part of parts){
+    const piece = part.trim();
+    if(!piece) continue;
+    if(piece.length > maxLen){
+      if(cur){ chunks.push(cur); cur = ''; }
+      for(let i = 0; i < piece.length; i += maxLen)
+        chunks.push(piece.slice(i, i + maxLen));
+    }else if((cur + ' ' + piece).trim().length > maxLen){
+      chunks.push(cur); cur = piece;
+    }else{
+      cur = (cur + ' ' + piece).trim();
+    }
+  }
+  if(cur) chunks.push(cur);
+  return chunks.length ? chunks : [text];
+}
+function base64ToBytes(b64){
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+function pcmToWavBlob(bytes, rate){
+  const wav = new ArrayBuffer(44 + bytes.length);
+  const v = new DataView(wav);
+  const wstr = (o, s) => { for(let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  wstr(0,'RIFF'); v.setUint32(4, 36 + bytes.length, true); wstr(8,'WAVEfmt ');
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,rate,true); v.setUint32(28,rate*2,true);
+  v.setUint16(32,2,true); v.setUint16(34,16,true);
+  wstr(36,'data'); v.setUint32(40, bytes.length, true);
+  new Uint8Array(wav).set(bytes, 44);
+  return new Blob([wav], {type:'audio/wav'});
+}
+function audioBlobFromInline(inline){
+  const data = inline && (inline.data || inline.Data);
+  if(!data) return null;
+  const mime = (inline.mimeType || inline.mime_type || '').toLowerCase();
+  const bytes = base64ToBytes(data);
+  const isRiff = bytes.length > 4 && bytes[0] === 0x52 && bytes[1] === 0x49 &&
+                 bytes[2] === 0x46 && bytes[3] === 0x46;
+  if(isRiff || mime.includes('wav')) return new Blob([bytes], {type:'audio/wav'});
+  if(mime.includes('mpeg') || mime.includes('mp3'))
+    return new Blob([bytes], {type:'audio/mpeg'});
+  if(mime.includes('ogg')) return new Blob([bytes], {type:'audio/ogg'});
+  // Gemini-র পুরোনো TTS model header-ছাড়া raw PCM (L16) দেয়।
+  const rateMatch = mime.match(/rate=(\d+)/);
+  return pcmToWavBlob(bytes, rateMatch ? Number(rateMatch[1]) : 24000);
+}
+async function fetchGeminiTtsChunk(chunk, key, seq){
+  const attempts = [
+    {model:'gemini-3.8-flash-lite-tts', modern:true},
+    {model:'gemini-3.8-flash-tts', modern:true},
+    {model:'gemini-3.1-flash-tts-preview', modern:false},
+    {model:'gemini-2.5-pro-preview-tts', modern:false},
+    {model:'gemini-2.5-flash-preview-tts', modern:false},
+  ];
+  let lastProblem = 'audio আসেনি';
+  for(const attempt of attempts){
+    if(seq !== ttsSeq) return null;
+    const part = attempt.modern
+      ? {text:chunk,
+         speech_metadata:{style:'Speak naturally in Bengali (Bangladesh), warm, clear, ' +
+                                'moderate pace. Read the transcript exactly.'}}
+      : {text:'নিচের বাংলা লেখাটা স্বাভাবিক বাংলায়, পরিষ্কার করে পড়ে শোনাও। ' +
+              'শুধু লেখাটাই বলবে:\n' + chunk};
+    const voiceConfig = attempt.modern
+      ? {voice:'Kore'}
+      : {prebuiltVoiceConfig:{voiceName:'Kore'}};
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 60000);
+    try{
+      const r = await fetch(
+        'https://generativelanguage.googleapis.com/v1beta/models/' +
+        attempt.model + ':generateContent', {
+          method:'POST',
+          headers:{'Content-Type':'application/json', 'x-goog-api-key':key},
+          signal:ctrl.signal,
+          body:JSON.stringify({
+            contents:[{role:'user', parts:[part]}],
+            generationConfig:{
+              responseModalities:['AUDIO'],
+              speechConfig:{voiceConfig:voiceConfig},
+            },
+          }),
+        });
+      const j = await r.json().catch(() => null);
+      if(seq !== ttsSeq) return null;
+      const parts = j?.candidates?.[0]?.content?.parts || [];
+      const inlinePart = parts.find(p => p.inlineData || p.inline_data);
+      const blob = inlinePart
+        ? audioBlobFromInline(inlinePart.inlineData || inlinePart.inline_data)
+        : null;
+      if(r.ok && blob && blob.size > 1000) return blob;
+      const apiMsg = j?.error?.message || '';
+      lastProblem = attempt.model + ' HTTP ' + r.status +
+                    (apiMsg ? ' — ' + apiMsg.slice(0, 140) : '');
+      if(/api key|api_key|permission|unauthenticated/i.test(apiMsg)) break;
+    }catch(e){
+      if(seq !== ttsSeq) return null;
+      lastProblem = attempt.model + ' — ' +
+        ((e && e.name === 'AbortError') ? 'সময় শেষ (timeout)' : 'network সমস্যা');
+    }finally{
+      clearTimeout(timer);
+    }
+  }
+  throw new Error(lastProblem);
+}
+function playAudioBlob(blob, seq){
+  return new Promise(resolve => {
+    if(seq !== ttsSeq){ resolve('stopped'); return; }
+    const url = URL.createObjectURL(blob);
+    const audio = new Audio(url);
+    currentAudio = audio;
+    currentAudioUrl = url;
+    let settled = false;
+    let watchdog = null;
+    const finish = result => {
+      if(settled) return;
+      settled = true;
+      clearTimeout(watchdog);
+      if(currentAudio === audio) currentAudio = null;
+      if(currentAudioUrl === url){ URL.revokeObjectURL(url); currentAudioUrl = ''; }
+      if(currentAudioDone === finish) currentAudioDone = null;
+      playBtn.style.display = 'none';
+      resolve(result);
+    };
+    currentAudioDone = finish;
+    const armWatchdog = ms => {
+      clearTimeout(watchdog);
+      watchdog = setTimeout(() => {
+        if(seq !== ttsSeq || settled) return;
+        lastTtsError = 'Gemini audio শেষ হয়নি (watchdog)';
+        diag();
+        try{ audio.pause(); }catch(e){}
+        finish('watchdog');
+      }, ms);
+    };
+    armWatchdog(30000);
+    audio.onloadedmetadata = () => {
+      if(Number.isFinite(audio.duration) && audio.duration > 0)
+        armWatchdog(audio.duration * 1000 + 8000);
+    };
+    audio.onplaying = () => {
+      playBtn.style.display = 'none';
+      stopBtn.style.display = 'block';
+      statusEl.textContent = '🔊 বলছি… থামাতে লাল বোতাম চাপুন।';
+    };
+    audio.onended = () => finish('ended');
+    audio.onerror = () => {
+      lastTtsError = 'Gemini audio play হয়নি';
+      diag();
+      finish('error');
+    };
+    audio.play().catch(e => {
+      if(seq !== ttsSeq || settled){ finish('stopped'); return; }
+      if(e && e.name === 'NotAllowedError'){
+        // Browser নিজে থেকে sound চালাতে দিচ্ছে না — user-এর এক চাপ লাগবে।
+        clearTimeout(watchdog);
+        stopBtn.style.display = 'block';
+        playBtn.style.display = 'block';
+        statusEl.textContent = '🔊 উত্তর voice তৈরি — শুনতে নিচের ▶ উত্তর শুনুন বোতাম চাপুন।';
+      }else{
+        lastTtsError = 'Audio play হয়নি: ' + ((e && e.name) || 'error');
+        diag();
+        finish('error');
+      }
+    });
+  });
+}
+async function geminiSpeak(clean, seq, loop){
+  const key = localStorage.getItem('mhky_key_gemini') ||
+              localStorage.getItem('mhky_gemini_key');
+  if(!key){
+    lastTtsError = 'বাংলা browser voice নাই, Gemini চাবিও save নাই';
+    diag();
+    hideSpeechButtons();
+    statusEl.textContent = 'এই browser-এ বাংলা voice নাই, আর Gemini চাবিও save নাই — ' +
+      'তাই voice শোনাতে পারছি না। উত্তর উপরে লেখা আছে। Voice শুনতে নিচের ১, ২, ৩ ধাপে ' +
+      'ফ্রি Gemini চাবি বসিয়ে Save করুন।';
+    showToast('🔇 বাংলা voice নাই — Gemini চাবি বসালে voice হবে');
+    return;
+  }
+  stopBtn.style.display = 'block';
+  statusEl.textContent = '🔊 Gemini দিয়ে বাংলা voice তৈরি করছি… উত্তর উপরে লেখা আছে।';
+  try{
+    for(const chunk of chunkSpeechText(clean, 650)){
+      if(seq !== ttsSeq) return;
+      const blob = await fetchGeminiTtsChunk(chunk, key, seq);
+      if(seq !== ttsSeq || !blob) return;
+      const result = await playAudioBlob(blob, seq);
+      if(seq !== ttsSeq || result === 'stopped') return;
+      if(result !== 'ended'){
+        hideSpeechButtons();
+        statusEl.textContent = 'Voice মাঝপথে থেমে গেছে — উত্তর উপরে লেখা আছে।';
+        return;
+      }
+    }
+    finishSpeaking(seq, loop);
+  }catch(e){
+    if(seq !== ttsSeq) return;
+    lastTtsError = 'Gemini TTS ব্যর্থ: ' + ((e && e.message) || 'অজানা সমস্যা');
+    diag();
+    hideSpeechButtons();
+    statusEl.textContent = 'Gemini voice তৈরি হয়নি — উত্তর উপরে লেখা আছে। ' +
+      'চাবি ঠিক আছে কিনা আর আজকের ফ্রি সীমা শেষ হয়েছে কিনা দেখুন।';
+    showToast('🔇 Gemini voice হয়নি — উত্তর লেখা আছে');
+  }
+}
+
+function speak(text, loop){
+  replyEl.textContent = text;
+  const clean = cleanSpeechText(text);
+  stopAllSpeech();
+  if(!clean) return;
+  const seq = ++ttsSeq;
+  (async () => {
+    let info = voiceInfo();
+    if(info.count === 0 && 'speechSynthesis' in window){
+      // Voice তালিকা অনেক browser-এ দেরিতে আসে — একটু অপেক্ষা করে আবার দেখি।
+      await new Promise(resolve => {
+        const done = () => resolve();
+        speechSynthesis.addEventListener('voiceschanged', done, {once:true});
+        setTimeout(done, 800);
+      });
+      if(seq !== ttsSeq) return;
+      info = voiceInfo();
+      diag();
+    }
+    if(!info.bnVoice){
+      lastTtsError = 'বাংলা browser voice নাই — Gemini voice ব্যবহার হচ্ছে';
+      diag();
+      geminiSpeak(clean, seq, loop);
+      return;
+    }
+    let started = false, settled = false;
+    const fallback = reason => {
+      if(settled || seq !== ttsSeq) return;
+      settled = true;
+      clearTtsTimers();
+      lastTtsError = reason + ' — Gemini voice ব্যবহার হচ্ছে';
+      diag();
+      try{ speechSynthesis.cancel(); }catch(e){}
+      geminiSpeak(clean, seq, loop);
+    };
+    try{
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = info.bnVoice.lang || 'bn-BD';
+      u.voice = info.bnVoice;
+      u.rate = 0.98;
+      u.onstart = () => {
+        started = true;
+        clearTimeout(ttsStartWatchdog);
+        stopBtn.style.display = 'block';
+        statusEl.textContent = '🔊 বলছি… থামাতে লাল বোতাম চাপুন।';
+      };
+      u.onend = () => {
+        if(settled || seq !== ttsSeq) return;
+        settled = true;
+        finishSpeaking(seq, loop);
+      };
+      u.onerror = e => {
+        const err = (e && e.error) || 'unknown';
+        if(err === 'interrupted' || err === 'canceled') return;
+        fallback('Browser TTS error: ' + err);
+      };
+      stopBtn.style.display = 'block';
+      statusEl.textContent = '🔊 বলছি… থামাতে লাল বোতাম চাপুন।';
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+      // Watchdog ১: voice শুরুই না হলে আটকে না থেকে Gemini-তে যাও।
+      ttsStartWatchdog = setTimeout(() => {
+        if(!started) fallback('Browser TTS শুরু হয়নি (watchdog)');
+      }, 5000);
+      // Watchdog ২: হিসাবের সময় পেরিয়েও শেষ না হলে cancel করে Gemini-তে যাও।
+      const expectedMs = Math.min(180000,
+        Math.max(12000, clean.length / 7 * 1000 + 8000));
+      ttsWatchdog = setTimeout(() => {
+        fallback('Browser TTS শেষ হয়নি (watchdog)');
+      }, expectedMs);
+      // Chrome লম্বা utterance মাঝে pause করে দিতে পারে — resume করে জাগিয়ে রাখি।
+      ttsKeepAlive = setInterval(() => {
+        if(seq !== ttsSeq || settled){ clearInterval(ttsKeepAlive); return; }
+        try{
+          if(speechSynthesis.speaking && speechSynthesis.paused)
+            speechSynthesis.resume();
+        }catch(e){}
+      }, 5000);
+    }catch(e){
+      fallback('Browser TTS চলেনি: ' + ((e && e.name) || 'error'));
+    }
+  })();
+}
 function open(url, label){
   speak(label + ' খুলছি।');
   window.open(url, '_blank', 'noopener');
@@ -549,9 +895,13 @@ function doFinish(){
   const text = finalText.trim(); finalText = '';
   stopListeningUI();
   if(text){
+    lastTranscription = 'সফল';
+    diag();
     heardEl.textContent = '🎧 শুনেছি: ' + text;
     handle(text, true);
   }else{
+    lastTranscription = 'কিছু শোনা যায়নি';
+    diag();
     statusEl.textContent = 'কিছু শুনিনি। বলুন বোতাম চেপে কথা বলুন, শেষ হলে আবার চাপুন।';
   }
 }
@@ -561,7 +911,7 @@ function startRec(){
     statusEl.textContent = 'Voice-এর জন্য নিরাপদ (https) page লাগে — নিচে লিখুন।';
     return;
   }
-  try{ speechSynthesis.cancel(); }catch(e){}
+  stopAllSpeech();
   rec = new SR_CTOR();
   rec.lang = LANGS[langIdx];
   rec.interimResults = true;   // কথা বলার সাথে সাথে পর্দায় দেখাবে
@@ -604,7 +954,10 @@ function startRec(){
   };
   rec.onerror = e => {
     const err = (e && e.error) || '';
-    lastError = err; diag();
+    lastError = err;
+    lastTranscription = err === 'no-speech'
+      ? 'কিছু শোনা যায়নি' : 'ব্যর্থ (' + (err || 'unknown') + ')';
+    diag();
     if(err === 'not-allowed' || err === 'service-not-allowed'){
       toggleOn = false; pendingFinish = false; stopListeningUI();
       permissionHelp();
@@ -656,6 +1009,8 @@ function geminiKey(){
 }
 function noKeyForVoice(){
   toggleOn = false; stopListeningUI();
+  lastTranscription = 'ব্যর্থ (Gemini চাবি নাই)';
+  diag();
   statusEl.textContent = 'Recording পদ্ধতির জন্য Gemini চাবি লাগবে — নিচের ১, ২, ৩ ধাপে ফ্রি চাবি বসান।';
   speak('দুঃখিত, Chrome-এর voice service পাওয়া যাচ্ছে না। Recording পদ্ধতিতে শুনতে ' +
         'আপনার Gemini চাবি লাগবে। নিচের এক, দুই, তিন ধাপে ফ্রি চাবিটা বসিয়ে Save করুন, ' +
@@ -680,7 +1035,7 @@ async function startRecorder(){
   }
   if(!toggleOn){ recStream.getTracks().forEach(t => t.stop()); return; }
   permState = 'granted'; diag();
-  try{ speechSynthesis.cancel(); }catch(e){}
+  stopAllSpeech();
   const mime = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg']
     .find(m => { try{ return MediaRecorder.isTypeSupported(m); }catch(e){ return false; } });
   mediaRec = new MediaRecorder(recStream, mime ? {mimeType:mime} : undefined);
@@ -738,6 +1093,8 @@ async function blobToWavBase64(blob){
 async function transcribeAndAnswer(blob){
   stopListeningUI();
   if(blob.size < 3000){
+    lastTranscription = 'কিছু শোনা যায়নি';
+    diag();
     statusEl.textContent = 'কিছু শুনিনি। বলুন বোতাম চেপে কথা বলুন, শেষ হলে আবার চাপুন।';
     return;
   }
@@ -763,18 +1120,26 @@ async function transcribeAndAnswer(blob){
     }
     recBusy = false;
     if(txt && txt !== 'শোনা যায়নি'){
+      lastTranscription = 'সফল';
+      diag();
       heardEl.textContent = '🎧 শুনেছি: ' + txt;
       handle(txt, true);
     }else if(lastStatus===400 || lastStatus===403){
+      lastTranscription = 'ব্যর্থ (Gemini চাবি)';
+      diag();
       statusEl.textContent = 'Gemini চাবিটা কাজ করছে না — চাবি ঠিক আছে কিনা দেখুন।';
       speak('আপনার Gemini চাবিটা কাজ করছে না। চাবিটা ঠিকমতো বসানো হয়েছে কিনা দেখুন।');
     }else{
+      lastTranscription = 'বোঝা যায়নি';
+      diag();
       statusEl.textContent = 'কথাটা বুঝতে পারিনি — আরেকবার পরিষ্কার করে বলুন।';
       speak('কথাটা বুঝতে পারিনি। বলুন বোতাম চেপে আরেকবার পরিষ্কার করে বলুন।');
     }
   }catch(e){
     recBusy = false;
-    lastError = 'transcribe-failed'; diag();
+    lastError = 'transcribe-failed';
+    lastTranscription = 'ব্যর্থ (transcribe)';
+    diag();
     statusEl.textContent = 'কথা লেখায় বদলানো যায়নি — আবার চেষ্টা করুন, অথবা নিচে লিখুন।';
     speak('দুঃখিত, আপনার কথা লেখায় বদলানো যায়নি। আবার চেষ্টা করুন, অথবা নিচে লিখুন।');
   }
@@ -889,7 +1254,11 @@ document.getElementById('mictest').onclick = async () => {
     statusEl.textContent = 'প্রস্তুত আছি। বলুন বোতাম চেপে কথা বলুন, শেষ হলে আবার চাপুন। ' +
       '(Recording পদ্ধতি: Gemini চাবি লাগবে)';
 })();
-if('speechSynthesis' in window) speechSynthesis.getVoices();
+if('speechSynthesis' in window){
+  speechSynthesis.getVoices();
+  speechSynthesis.addEventListener('voiceschanged', diag);
+  diag();
+}
 </script>
 </body>
 </html>
