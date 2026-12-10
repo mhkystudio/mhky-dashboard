@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MHKY Voice — আপনার সহকারী</title>
+<title>MHKY Voice — আপনার সহকারী | MHKY Studio</title>
+<meta name="description" content="MHKY Voice — বাংলায় কথা বলা সহকারী। MHKY Studio-র তৈরি sample।">
+<meta property="og:title" content="MHKY Voice — বাংলায় কথা বলা সহকারী">
+<meta property="og:description" content="বোতাম চাপ দিয়ে বাংলায় বলুন, উত্তর শুনুন। MHKY Studio">
+<meta property="og:type" content="website">
 <style>
   :root{--bg:#0b1020;--panel:rgba(255,255,255,.06);--ink:#f5efe0;--dim:#c9c2ae;
         --gold:#e8c766;--gold2:#a8831f;--line:rgba(232,199,102,.35)}
@@ -38,8 +42,12 @@
 </style>
 </head>
 <body>
+  <div style="width:74px;height:74px;border-radius:50%;border:2px solid var(--gold);
+       display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--gold);
+       background:rgba(0,0,0,.4);letter-spacing:1px">MHKY</div>
   <h1>MHKY Voice</h1>
-  <p class="sub">আপনার সহকারী — বড় বোতামে চাপ দিয়ে বাংলায় বলুন,<br>অথবা নিচে লিখুন।</p>
+  <p class="sub">আপনার সহকারী — বড় বোতামে চাপ দিয়ে বাংলায় বলুন,<br>অথবা নিচে লিখুন। <b style="color:var(--gold)">MHKY Studio</b>-র তৈরি।</p>
+  <button class="chip" id="share">🔗 বন্ধুদের share করুন</button>
   <button id="orb" aria-label="কথা বলুন">🎙️<br>বলুন</button>
   <div id="status">প্রস্তুত আছি।</div>
   <div id="reply">আসসালামু আলাইকুম! আমি MHKY Voice। বলুন — "আজকের পোস্ট কয়টা হয়েছে?" অথবা "পরের পোস্ট কখন?"</div>
@@ -48,11 +56,25 @@
     <button class="act" id="send">পাঠান</button>
   </div>
   <div class="chips" id="chips"></div>
+  <div style="width:100%;max-width:640px;background:var(--panel);border:1px solid var(--line);
+       border-radius:18px;padding:18px 20px;margin-top:22px;line-height:1.7">
+    <b style="color:var(--gold);font-size:18px">🧠 যেকোনো প্রশ্নের উত্তর (Google Gemini)</b>
+    <p style="color:var(--dim);margin:8px 0">নিজের ফ্রি Gemini key বসালে যেকোনো প্রশ্নের উত্তর বাংলায় voice-এ পাবেন।
+    Key শুধু <b>আপনার browser-এই</b> থাকে, আর কোথাও যায় না — শুধু Google-এর কাছে প্রশ্নের সাথে যায়।</p>
+    <p style="color:var(--dim);margin:8px 0"><b style="color:var(--ink)">ফ্রি key পাওয়ার উপায়:</b>
+    ১) <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> খুলুন
+    ২) Google account দিয়ে login করুন ৩) <b>Create API key</b> চাপুন ৪) key copy করে নিচে বসান। টাকা লাগবে না।</p>
+    <div class="row" style="margin-top:10px">
+      <input id="gkey" type="password" placeholder="Gemini API key এখানে বসান">
+      <button class="act" id="savekey">Save</button>
+    </div>
+    <div id="keystatus" style="color:var(--dim);margin-top:8px;font-size:14.5px"></div>
+  </div>
   <p class="foot">নিরাপদ সহকারী: শুধু হিসাব বলা আর link খোলা।<br>
   Email, file, delete, screen — কিছুই করে না। Mic শুধু বোতাম চাপলেই চালু হয়।<br>
-  হিসাবের সময়: 10/12/2026 08:30 (ঢাকা) · <a href="./">Dashboard</a></p>
+  হিসাবের সময়: 10/12/2026 08:33 (ঢাকা) · <a href="./">Dashboard</a></p>
 <script>
-const DATA = {"built": "10/12/2026 08:30", "items": [{"key": "video1", "time": "06:00", "name": "সকালের Professional video", "done": true, "title": "00 Video 1 PROFESSIONAL Day 6 (daily-islamic-short): He Gave His Last Coin in Secret! (Sahih al-Bukhari 660)", "link": "https://www.youtube.com/shorts/yeFHEAgXPfM"}, {"key": "light1", "time": "06:00", "name": "Light Post 1", "done": true, "title": "00 light post (daily-light-post-0, Light Post 1): Quran 2:216 (Surah Al-Baqarah)", "link": null}, {"key": "video4", "time": "10:30", "name": "সকালের Tilawat video", "done": false, "title": "", "link": null}, {"key": "light2", "time": "10:30", "name": "Light Post 2", "done": false, "title": "", "link": null}, {"key": "video2", "time": "14:00", "name": "দুপুরের Normal video", "done": false, "title": "", "link": null}, {"key": "light3", "time": "14:00", "name": "Light Post 3", "done": false, "title": "", "link": null}, {"key": "video5", "time": "18:30", "name": "সন্ধ্যার Tilawat video", "done": false, "title": "", "link": null}, {"key": "light4", "time": "18:30", "name": "Light Post 4", "done": false, "title": "", "link": null}, {"key": "video3", "time": "20:30", "name": "রাতের Explainer video", "done": false, "title": "", "link": null}, {"key": "light5", "time": "20:30", "name": "Light Post 5", "done": false, "title": "", "link": null}], "subscribers": "17", "total_views": "624", "video_count": "19"};
+const DATA = {"built": "10/12/2026 08:33", "items": [{"key": "video1", "time": "06:00", "name": "সকালের Professional video", "done": true, "title": "00 Video 1 PROFESSIONAL Day 6 (daily-islamic-short): He Gave His Last Coin in Secret! (Sahih al-Bukhari 660)", "link": "https://www.youtube.com/shorts/yeFHEAgXPfM"}, {"key": "light1", "time": "06:00", "name": "Light Post 1", "done": true, "title": "00 light post (daily-light-post-0, Light Post 1): Quran 2:216 (Surah Al-Baqarah)", "link": null}, {"key": "video4", "time": "10:30", "name": "সকালের Tilawat video", "done": false, "title": "", "link": null}, {"key": "light2", "time": "10:30", "name": "Light Post 2", "done": false, "title": "", "link": null}, {"key": "video2", "time": "14:00", "name": "দুপুরের Normal video", "done": false, "title": "", "link": null}, {"key": "light3", "time": "14:00", "name": "Light Post 3", "done": false, "title": "", "link": null}, {"key": "video5", "time": "18:30", "name": "সন্ধ্যার Tilawat video", "done": false, "title": "", "link": null}, {"key": "light4", "time": "18:30", "name": "Light Post 4", "done": false, "title": "", "link": null}, {"key": "video3", "time": "20:30", "name": "রাতের Explainer video", "done": false, "title": "", "link": null}, {"key": "light5", "time": "20:30", "name": "Light Post 5", "done": false, "title": "", "link": null}], "subscribers": "17", "total_views": "624", "video_count": "19"};
 const replyEl = document.getElementById('reply');
 const statusEl = document.getElementById('status');
 const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
@@ -137,11 +159,63 @@ function handle(raw){
   for(const [re, url, label] of LINKS)
     if(re.test(q)) return open(url, label);
 
-  speak('এটা আমি বুঝিনি। বলুন — "আজকের পোস্ট", "পরের পোস্ট কখন", "subscriber কত", অথবা "YouTube খোলো"। বড় কাজের জন্য Messenger-এ Muse-কে বলুন।');
+  if(localStorage.getItem('mhky_gemini_key')) return askGemini(raw);
+  speak('এটা আমি বুঝিনি। বলুন — "আজকের পোস্ট", "পরের পোস্ট কখন", "subscriber কত", অথবা "YouTube খোলো"। যেকোনো প্রশ্নের উত্তরের জন্য নিচে ফ্রি Gemini key বসান।');
 }
 
+async function askGemini(question){
+  const key = localStorage.getItem('mhky_gemini_key');
+  if(!key){ speak('আগে নিচে ফ্রি Gemini key বসান, তাহলেই যেকোনো প্রশ্নের উত্তর দেবো।'); return; }
+  statusEl.textContent = 'Gemini-কে জিজ্ঞেস করছি…';
+  const prompt = 'তুমি MHKY Voice, MHKY Studio-র বাংলা সহকারী। সহজ বাংলায় ছোট করে উত্তর দাও (সর্বোচ্চ ৫-৬ লাইন), যাতে voice-এ শোনা যায়। প্রশ্ন: ' + question;
+  for(const model of ['gemini-2.5-flash','gemini-2.0-flash']){
+    try{
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-goog-api-key':key},
+        body: JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+      });
+      const j = await r.json();
+      const txt = j?.candidates?.[0]?.content?.parts?.map(p=>p.text).join(' ');
+      if(txt){ statusEl.textContent = 'Gemini উত্তর দিয়েছে।'; return speak(txt); }
+      if(r.status === 400 || r.status === 403){
+        statusEl.textContent = 'Key ঠিক মনে হচ্ছে না।';
+        return speak('Key-টা ঠিক মনে হচ্ছে না। Google AI Studio থেকে আবার copy করে বসান।');
+      }
+    }catch(e){}
+  }
+  statusEl.textContent = 'Gemini-তে পৌঁছানো যায়নি।';
+  speak('দুঃখিত, এখন Gemini-তে পৌঁছানো যাচ্ছে না। Internet দেখে আবার চেষ্টা করুন।');
+}
+
+const keyInput = document.getElementById('gkey');
+const keyStatus = document.getElementById('keystatus');
+function refreshKeyStatus(){
+  keyStatus.textContent = localStorage.getItem('mhky_gemini_key')
+    ? '✅ Key save আছে এই browser-এ। এখন যেকোনো প্রশ্ন করুন।'
+    : 'Key বসানো নেই — তবু পোস্টের হিসাব, সময়, link খোলা চলবে।';
+}
+document.getElementById('savekey').onclick = () => {
+  const v = keyInput.value.trim();
+  if(v){ localStorage.setItem('mhky_gemini_key', v); keyInput.value=''; speak('Key save হয়েছে। এখন যেকোনো প্রশ্ন করুন।'); }
+  refreshKeyStatus();
+};
+refreshKeyStatus();
+
+document.getElementById('share').onclick = async () => {
+  const data = {title:'MHKY Voice — বাংলায় কথা বলা সহকারী',
+                text:'MHKY Studio-র তৈরি বাংলা voice assistant, দেখুন!',
+                url: location.href};
+  if(navigator.share){ try{ await navigator.share(data); }catch(e){} }
+  else{
+    try{ await navigator.clipboard.writeText(location.href);
+         statusEl.textContent = 'Link copy হয়েছে — যাকে খুশি পাঠান।'; }
+    catch(e){ statusEl.textContent = location.href; }
+  }
+};
+
 const CHIPS = ['আজকের পোস্ট কয়টা হয়েছে?','পরের পোস্ট কখন?','Subscriber কত?',
-               'Income-এর রাস্তা কী?','YouTube খোলো','Dashboard খোলো','সাহায্য'];
+               'Income-এর রাস্তা কী?','YouTube খোলো','Dashboard খোলো','সাহায্য','বাংলাদেশের রাজধানী কোথায়?'];
 const chipsEl = document.getElementById('chips');
 CHIPS.forEach(c => {
   const b = document.createElement('button');
