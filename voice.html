@@ -26,12 +26,18 @@
   @keyframes pulse{0%,100%{box-shadow:0 0 40px rgba(232,199,102,.35)}
                    50%{box-shadow:0 0 95px rgba(232,199,102,.75)}}
   #status{margin:16px 0 4px;color:var(--dim);min-height:24px;text-align:center}
+  #heard{margin:2px 0 10px;color:var(--gold);font-size:18px;font-weight:700;
+         min-height:26px;text-align:center;max-width:640px}
+  .micnote{color:var(--dim);font-size:14.5px;text-align:center;line-height:1.65;
+           max-width:640px;margin:0 0 14px}
+  .writelabel{width:100%;max-width:640px;margin-top:16px;font-weight:800;color:var(--gold);
+              font-size:16.5px}
   #reply{width:100%;max-width:640px;background:var(--panel);border:1px solid var(--line);
          border-radius:18px;padding:18px 20px;font-size:19px;line-height:1.65;min-height:76px;
          white-space:pre-line}
   .row{display:flex;gap:10px;width:100%;max-width:640px;margin-top:14px}
-  input{flex:1;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
-        background:rgba(0,0,0,.35);color:var(--ink);font-size:17px}
+  input{flex:1;padding:16px;border-radius:14px;border:2px solid var(--gold);
+        background:rgba(0,0,0,.45);color:var(--ink);font-size:18px}
   button.act{padding:14px 20px;border-radius:14px;border:0;background:var(--gold);
              color:#241a02;font-weight:800;font-size:16px;cursor:pointer}
   .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:640px;margin-top:18px}
@@ -52,8 +58,14 @@
     <button class="chip" id="share">🔗 বন্ধুদের share করুন</button>
   </div>
   <button id="orb" aria-label="কথা বলুন">🎙️<br>বলুন</button>
-  <div id="status">প্রস্তুত আছি।</div>
+  <div id="status">প্রস্তুত আছি। বড় বোতামে চাপ দিয়ে বলুন।</div>
+  <div id="heard"></div>
+  <p class="micnote">🎙️ Voice শুধু <b>Chrome browser</b>-এ চলে। বোতাম চাপার পর mic-এর
+  permission চাইলে <b style="color:var(--gold)">Allow</b> চাপুন, তারপর বাংলায় বলুন —
+  যা শুনছি তা উপরে সোনালি লেখায় দেখা যাবে। Messenger/Facebook-এর ভেতরে খুললে voice চলবে না,
+  তখন নিচে লিখুন।</p>
   <div id="reply">আসসালামু আলাইকুম! আমি MHKY Voice। বলুন — "আজকের পোস্ট কয়টা হয়েছে?" অথবা "পরের পোস্ট কখন?"</div>
+  <div class="writelabel">✍️ লিখে জিজ্ঞেস করুন — voice না চললেও এটা সবসময় চলবে</div>
   <div class="row">
     <input id="text" placeholder="এখানে লিখুন… যেমন: আজকের পোস্ট">
     <button class="act" id="send">পাঠান</button>
@@ -85,9 +97,9 @@
   </div>
   <p class="foot">নিরাপদ সহকারী: শুধু হিসাব বলা আর link খোলা।<br>
   Email, file, delete, screen — কিছুই করে না। Mic শুধু বোতাম চাপলেই চালু হয়।<br>
-  হিসাবের সময়: 10/12/2026 08:36 (ঢাকা) · <a href="./">Dashboard</a></p>
+  হিসাবের সময়: 10/12/2026 08:40 (ঢাকা) · <a href="./">Dashboard</a></p>
 <script>
-const DATA = {"built": "10/12/2026 08:36", "items": [{"key": "video1", "time": "06:00", "name": "সকালের Professional video", "done": true, "title": "00 Video 1 PROFESSIONAL Day 6 (daily-islamic-short): He Gave His Last Coin in Secret! (Sahih al-Bukhari 660)", "link": "https://www.youtube.com/shorts/yeFHEAgXPfM"}, {"key": "light1", "time": "06:00", "name": "Light Post 1", "done": true, "title": "00 light post (daily-light-post-0, Light Post 1): Quran 2:216 (Surah Al-Baqarah)", "link": null}, {"key": "video4", "time": "10:30", "name": "সকালের Tilawat video", "done": false, "title": "", "link": null}, {"key": "light2", "time": "10:30", "name": "Light Post 2", "done": false, "title": "", "link": null}, {"key": "video2", "time": "14:00", "name": "দুপুরের Normal video", "done": false, "title": "", "link": null}, {"key": "light3", "time": "14:00", "name": "Light Post 3", "done": false, "title": "", "link": null}, {"key": "video5", "time": "18:30", "name": "সন্ধ্যার Tilawat video", "done": false, "title": "", "link": null}, {"key": "light4", "time": "18:30", "name": "Light Post 4", "done": false, "title": "", "link": null}, {"key": "video3", "time": "20:30", "name": "রাতের Explainer video", "done": false, "title": "", "link": null}, {"key": "light5", "time": "20:30", "name": "Light Post 5", "done": false, "title": "", "link": null}], "subscribers": "17", "total_views": "624", "video_count": "19"};
+const DATA = {"built": "10/12/2026 08:40", "items": [{"key": "video1", "time": "06:00", "name": "সকালের প্রফেশনাল ভিডিও", "done": true, "title": "00 Video 1 PROFESSIONAL Day 6 (daily-islamic-short): He Gave His Last Coin in Secret! (Sahih al-Bukhari 660)", "link": "https://www.youtube.com/shorts/yeFHEAgXPfM"}, {"key": "light1", "time": "06:00", "name": "লাইট পোস্ট ১", "done": true, "title": "00 light post (daily-light-post-0, Light Post 1): Quran 2:216 (Surah Al-Baqarah)", "link": null}, {"key": "video4", "time": "10:30", "name": "সকালের তেলাওয়াত ভিডিও", "done": false, "title": "", "link": null}, {"key": "light2", "time": "10:30", "name": "লাইট পোস্ট ২", "done": false, "title": "", "link": null}, {"key": "video2", "time": "14:00", "name": "দুপুরের নরমাল ভিডিও", "done": false, "title": "", "link": null}, {"key": "light3", "time": "14:00", "name": "লাইট পোস্ট ৩", "done": false, "title": "", "link": null}, {"key": "video5", "time": "18:30", "name": "সন্ধ্যার তেলাওয়াত ভিডিও", "done": false, "title": "", "link": null}, {"key": "light4", "time": "18:30", "name": "লাইট পোস্ট ৪", "done": false, "title": "", "link": null}, {"key": "video3", "time": "20:30", "name": "রাতের এক্সপ্লেইনার ভিডিও", "done": false, "title": "", "link": null}, {"key": "light5", "time": "20:30", "name": "লাইট পোস্ট ৫", "done": false, "title": "", "link": null}], "subscribers": "17", "total_views": "624", "video_count": "19"};
 const replyEl = document.getElementById('reply');
 const statusEl = document.getElementById('status');
 const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
@@ -95,7 +107,9 @@ const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d
 function speak(text){
   replyEl.textContent = text;
   try{
-    const u = new SpeechSynthesisUtterance(text.replace(/https?:\/\/\S+/g,''));
+    const clean = text.replace(/https?:\/\/\S+/g,'')
+                      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'');
+    const u = new SpeechSynthesisUtterance(clean);
     u.lang = 'bn-BD'; u.rate = 0.98;
     const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('bn'));
     if(v) u.voice = v;
@@ -328,21 +342,144 @@ document.getElementById('text').addEventListener('keydown', e => {
 });
 
 const orb = document.getElementById('orb');
-orb.onclick = () => {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){
-    statusEl.textContent = 'এই browser-এ voice শোনা যায় না — নিচে লিখুন বা বোতাম চাপুন।';
-    speak('দুঃখিত, এই browser-এ আমার কান নেই। নিচে লিখলেই উত্তর দেবো। Chrome-এ খুললে voice চলবে।');
+const heardEl = document.getElementById('heard');
+const SR_CTOR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const LANGS = ['bn-BD', 'bn-IN'];
+let rec = null, listening = false, gotFinal = false, heardSomething = false;
+let retries = 0, langIdx = 0, retryTimer = null;
+
+if(!SR_CTOR)
+  statusEl.textContent = 'এই browser-এ voice শোনা যায় না — Chrome-এ খুলুন, অথবা নিচে লিখুন।';
+
+function stopListeningUI(){
+  listening = false;
+  orb.classList.remove('listening');
+  orb.innerHTML = '🎙️<br>বলুন';
+}
+function permissionHelp(){
+  statusEl.textContent = 'Mic permission বন্ধ আছে — Allow না করলে শুনতে পাবো না।';
+  speak('Mic-এর permission বন্ধ আছে, তাই শুনতে পাচ্ছি না। Chrome-এ উপরে address bar-এর ' +
+        'বাম পাশের তালা আইকনে চাপ দিন। তারপর Permissions বা Site settings-এ গিয়ে ' +
+        'Microphone Allow করুন। তারপর আবার বলুন বোতাম চাপুন। ' +
+        'অথবা নিচে লিখে জিজ্ঞেস করুন, লিখলেও একই উত্তর পাবেন।');
+  document.getElementById('text').focus();
+}
+async function micPermissionState(){
+  try{
+    if(navigator.permissions && navigator.permissions.query){
+      const p = await navigator.permissions.query({name:'microphone'});
+      return p.state;
+    }
+  }catch(e){}
+  return 'unknown';
+}
+function startRec(){
+  if(!window.isSecureContext){
+    statusEl.textContent = 'Voice-এর জন্য নিরাপদ (https) page লাগে — নিচে লিখুন।';
     return;
   }
-  const rec = new SR();
-  rec.lang = 'bn-BD'; rec.interimResults = false;
-  orb.classList.add('listening');
-  statusEl.textContent = 'শুনছি… বলুন।';
-  rec.onresult = e => handle(e.results[0][0].transcript);
-  rec.onerror = () => { statusEl.textContent = 'শুনতে পাইনি — আবার চাপ দিয়ে বলুন, অথবা লিখুন।'; };
-  rec.onend = () => orb.classList.remove('listening');
-  try{ rec.start(); }catch(e){ orb.classList.remove('listening'); }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  rec = new SR_CTOR();
+  rec.lang = LANGS[langIdx];
+  rec.interimResults = true;   // কথা বলার সাথে সাথে পর্দায় দেখাবে
+  rec.continuous = false;
+  rec.maxAlternatives = 1;
+  gotFinal = false; heardSomething = false;
+  rec.onstart = () => {
+    listening = true;
+    orb.classList.add('listening');
+    orb.innerHTML = '🔴<br>শুনছি…';
+    heardEl.textContent = '';
+    statusEl.textContent = 'শুনছি… এখন বাংলায় বলুন। শেষ হলে একটু থামুন।';
+  };
+  rec.onaudiostart = () => { statusEl.textContent = 'Mic চালু হয়েছে — বলুন…'; };
+  rec.onspeechstart = () => {
+    heardSomething = true;
+    statusEl.textContent = 'আপনার কথা শুনতে পাচ্ছি… বলে যান।';
+  };
+  rec.onresult = e => {
+    let interim = '', final = '';
+    for(let i = e.resultIndex; i < e.results.length; i++){
+      const r = e.results[i];
+      if(r.isFinal) final += r[0].transcript; else interim += r[0].transcript;
+    }
+    const shown = (final || interim).trim();
+    if(shown){
+      heardSomething = true;
+      heardEl.textContent = '🎧 শুনছি: ' + shown;
+    }
+    if(final.trim() && !gotFinal){
+      gotFinal = true; retries = 0;
+      stopListeningUI();
+      handle(final.trim());
+    }
+  };
+  rec.onerror = e => {
+    const err = (e && e.error) || '';
+    stopListeningUI();
+    if(err === 'not-allowed' || err === 'service-not-allowed'){
+      permissionHelp();
+    }else if(err === 'no-speech'){
+      if(retries < 2){
+        retries++;
+        statusEl.textContent = 'কিছু শুনতে পাইনি — আবার শুনছি (' + bn(retries + 1) +
+                               '/৩)… mic-এর কাছে এসে জোরে বলুন।';
+        retryTimer = setTimeout(() => { if(!listening) startRec(); }, 700);
+      }else{
+        retries = 0;
+        statusEl.textContent = 'কিছু শুনতে পাইনি।';
+        speak('কিছু শুনতে পাইনি। Mic-এর কাছে এসে আবার বলুন বোতাম চেপে বলুন, ' +
+              'অথবা নিচে লিখে জিজ্ঞেস করুন।');
+        document.getElementById('text').focus();
+      }
+    }else if(err === 'network'){
+      statusEl.textContent = 'Internet পাচ্ছি না — voice শোনার জন্য internet লাগে।';
+      speak('Voice শোনার জন্য internet লাগে, এখন পাচ্ছি না। Internet ঠিক করে ' +
+            'আবার চেষ্টা করুন, অথবা নিচে লিখুন।');
+    }else if(err === 'audio-capture'){
+      statusEl.textContent = 'Mic পাওয়া যাচ্ছে না।';
+      speak('আপনার mic পাওয়া যাচ্ছে না। Mic বা headphone ঠিক আছে কিনা দেখুন, ' +
+            'অথবা নিচে লিখে জিজ্ঞেস করুন।');
+    }else if(err === 'language-not-supported'){
+      if(langIdx < LANGS.length - 1){
+        langIdx++;
+        retryTimer = setTimeout(() => { if(!listening) startRec(); }, 400);
+      }else{
+        statusEl.textContent = 'এই device-এ বাংলা voice চলছে না — নিচে লিখুন।';
+      }
+    }else if(err === 'aborted'){
+      statusEl.textContent = 'থামিয়ে দিলাম। আবার বলতে বোতাম চাপুন।';
+    }else{
+      statusEl.textContent = 'শুনতে সমস্যা হয়েছে — আবার চেষ্টা করুন, অথবা নিচে লিখুন।';
+    }
+  };
+  rec.onend = () => { stopListeningUI(); };
+  try{ rec.start(); }
+  catch(e){
+    stopListeningUI();
+    statusEl.textContent = 'Mic চালু হয়নি — একটু পরে আবার বোতাম চাপুন।';
+  }
+}
+orb.onclick = async () => {
+  if(listening && rec){
+    clearTimeout(retryTimer); retries = 0;
+    try{ rec.stop(); }catch(e){}
+    stopListeningUI();
+    statusEl.textContent = 'থামিয়ে দিলাম। আবার বলতে বোতাম চাপুন।';
+    return;
+  }
+  if(!SR_CTOR){
+    statusEl.textContent = 'এই browser-এ voice শোনা যায় না — Chrome-এ খুলুন।';
+    speak('দুঃখিত, এই browser-এ আমার কান নেই। Voice শুধু Chrome browser-এ চলে। ' +
+          'Chrome-এ এই page খুলুন, অথবা নিচে লিখে জিজ্ঞেস করুন — লিখলেও একই উত্তর পাবেন।');
+    document.getElementById('text').focus();
+    return;
+  }
+  retries = 0;
+  statusEl.textContent = 'Mic চালু করছি… permission চাইলে Allow চাপুন।';
+  const state = await micPermissionState();
+  if(state === 'denied'){ permissionHelp(); return; }
+  startRec();
 };
 if('speechSynthesis' in window) speechSynthesis.getVoices();
 </script>
