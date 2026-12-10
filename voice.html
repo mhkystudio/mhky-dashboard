@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MHKY Voice — আপনার সহকারী</title>
+<style>
+  :root{--bg:#0b1020;--panel:rgba(255,255,255,.06);--ink:#f5efe0;--dim:#c9c2ae;
+        --gold:#e8c766;--gold2:#a8831f;--line:rgba(232,199,102,.35)}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;color:var(--ink);
+       background:radial-gradient(900px 600px at 50% -10%,#1d2a52,var(--bg));min-height:100vh;
+       display:flex;flex-direction:column;align-items:center;padding:28px 18px 40px}
+  h1{font-size:30px;margin:6px 0 2px;color:var(--gold)}
+  .sub{color:var(--dim);margin:0 0 22px;text-align:center}
+  #orb{width:170px;height:170px;border-radius:50%;border:2px solid var(--line);cursor:pointer;
+       background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--gold) 45%,var(--gold2));
+       color:#241a02;font-size:19px;font-weight:800;box-shadow:0 0 60px rgba(232,199,102,.35);
+       transition:transform .15s}
+  #orb:active{transform:scale(.96)}
+  #orb.listening{animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 40px rgba(232,199,102,.35)}
+                   50%{box-shadow:0 0 95px rgba(232,199,102,.75)}}
+  #status{margin:16px 0 4px;color:var(--dim);min-height:24px;text-align:center}
+  #reply{width:100%;max-width:640px;background:var(--panel);border:1px solid var(--line);
+         border-radius:18px;padding:18px 20px;font-size:19px;line-height:1.65;min-height:76px;
+         white-space:pre-line}
+  .row{display:flex;gap:10px;width:100%;max-width:640px;margin-top:14px}
+  input{flex:1;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+        background:rgba(0,0,0,.35);color:var(--ink);font-size:17px}
+  button.act{padding:14px 20px;border-radius:14px;border:0;background:var(--gold);
+             color:#241a02;font-weight:800;font-size:16px;cursor:pointer}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:640px;margin-top:18px}
+  .chip{padding:10px 15px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+        color:var(--ink);font-size:15.5px;cursor:pointer}
+  .foot{color:var(--dim);font-size:13.5px;margin-top:26px;text-align:center;line-height:1.7}
+  a{color:var(--gold)}
+</style>
+</head>
+<body>
+  <h1>MHKY Voice</h1>
+  <p class="sub">আপনার সহকারী — বড় বোতামে চাপ দিয়ে বাংলায় বলুন,<br>অথবা নিচে লিখুন।</p>
+  <button id="orb" aria-label="কথা বলুন">🎙️<br>বলুন</button>
+  <div id="status">প্রস্তুত আছি।</div>
+  <div id="reply">আসসালামু আলাইকুম! আমি MHKY Voice। বলুন — "আজকের পোস্ট কয়টা হয়েছে?" অথবা "পরের পোস্ট কখন?"</div>
+  <div class="row">
+    <input id="text" placeholder="এখানে লিখুন… যেমন: আজকের পোস্ট">
+    <button class="act" id="send">পাঠান</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p class="foot">নিরাপদ সহকারী: শুধু হিসাব বলা আর link খোলা।<br>
+  Email, file, delete, screen — কিছুই করে না। Mic শুধু বোতাম চাপলেই চালু হয়।<br>
+  হিসাবের সময়: 10/12/2026 08:30 (ঢাকা) · <a href="./">Dashboard</a></p>
+<script>
+const DATA = {"built": "10/12/2026 08:30", "items": [{"key": "video1", "time": "06:00", "name": "সকালের Professional video", "done": true, "title": "00 Video 1 PROFESSIONAL Day 6 (daily-islamic-short): He Gave His Last Coin in Secret! (Sahih al-Bukhari 660)", "link": "https://www.youtube.com/shorts/yeFHEAgXPfM"}, {"key": "light1", "time": "06:00", "name": "Light Post 1", "done": true, "title": "00 light post (daily-light-post-0, Light Post 1): Quran 2:216 (Surah Al-Baqarah)", "link": null}, {"key": "video4", "time": "10:30", "name": "সকালের Tilawat video", "done": false, "title": "", "link": null}, {"key": "light2", "time": "10:30", "name": "Light Post 2", "done": false, "title": "", "link": null}, {"key": "video2", "time": "14:00", "name": "দুপুরের Normal video", "done": false, "title": "", "link": null}, {"key": "light3", "time": "14:00", "name": "Light Post 3", "done": false, "title": "", "link": null}, {"key": "video5", "time": "18:30", "name": "সন্ধ্যার Tilawat video", "done": false, "title": "", "link": null}, {"key": "light4", "time": "18:30", "name": "Light Post 4", "done": false, "title": "", "link": null}, {"key": "video3", "time": "20:30", "name": "রাতের Explainer video", "done": false, "title": "", "link": null}, {"key": "light5", "time": "20:30", "name": "Light Post 5", "done": false, "title": "", "link": null}], "subscribers": "17", "total_views": "624", "video_count": "19"};
+const replyEl = document.getElementById('reply');
+const statusEl = document.getElementById('status');
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+
+function speak(text){
+  replyEl.textContent = text;
+  try{
+    const u = new SpeechSynthesisUtterance(text.replace(/https?:\/\/\S+/g,''));
+    u.lang = 'bn-BD'; u.rate = 0.98;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('bn'));
+    if(v) u.voice = v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+function open(url, label){
+  speak(label + ' খুলছি।');
+  window.open(url, '_blank', 'noopener');
+}
+const LINKS = [
+  [/youtube|ইউটিউব/, 'https://www.youtube.com/@mhkystudio', 'YouTube channel'],
+  [/facebook|ফেসবুক|পেজ/, 'https://www.facebook.com/1535297056322579', 'Facebook Page'],
+  [/instagram|ইনস্টাগ্রাম/, 'https://www.instagram.com/mhkystudio', 'Instagram'],
+  [/threads|থ্রেড/, 'https://www.threads.com/@mhkystudio789', 'Threads'],
+  [/tiktok|টিকটক/, 'https://www.tiktok.com/@mhky.studio', 'TikTok'],
+  [/pinterest|পিন্টারেস্ট/, 'https://www.pinterest.com/mhkystudio', 'Pinterest'],
+  [/linkedin|লিংকড/, 'https://www.linkedin.com/in/mhky-studio-7b5407455', 'LinkedIn'],
+  [/dashboard|ড্যাশবোর্ড/, './', 'Dashboard'],
+  [/messenger|মেসেঞ্জার|muse|মিউজ/, 'https://www.messenger.com/t/1535297056322579', 'Messenger-এ Muse'],
+];
+
+function handle(raw){
+  const q = (raw || '').toLowerCase().trim();
+  if(!q) return;
+  statusEl.textContent = 'আপনি বললেন: ' + raw;
+
+  if(/সালাম|hello|হ্যালো|hi\b/.test(q))
+    return speak('ওয়ালাইকুমুস সালাম! বলুন, কী জানতে চান? আজকের পোস্ট, পরের পোস্ট, নাকি channel-এর হিসাব?');
+
+  if(/সাহায্য|help|কি করতে|কী করতে|কী পারো|কি পারো/.test(q))
+    return speak('আমি বলতে পারি: আজকের পোস্ট কয়টা হয়েছে, পরের পোস্ট কখন, এখন কয়টা বাজে, subscriber আর views কত, income-এর রাস্তা কী। আর YouTube, Facebook, Instagram, TikTok, dashboard খুলে দিতে পারি।');
+
+  if(/আজকের পোস্ট|কয়টা হয়েছে|কয়টা হইছে|status|হিসাব দাও|কাজ কত/.test(q)){
+    const done = DATA.items.filter(i => i.done);
+    const left = DATA.items.filter(i => !i.done);
+    let t = 'আজকে ' + bn(DATA.items.length) + 'টার মধ্যে ' + bn(done.length) + 'টা হয়ে গেছে।';
+    if(done.length) t += '\nহয়েছে: ' + done.map(i => i.name).join(', ') + '।';
+    if(left.length) t += '\nবাকি: ' + left.map(i => i.time + ' ' + i.name).join(', ') + '।';
+    else t += '\nআজকের সব কাজ শেষ, আলহামদুলিল্লাহ।';
+    return speak(t);
+  }
+
+  if(/পরের|next|কখন|আর কি বাকি|আর কী বাকি/.test(q)){
+    const now = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Dhaka'}));
+    const mins = now.getHours()*60 + now.getMinutes();
+    const left = DATA.items.filter(i => !i.done);
+    if(!left.length) return speak('আজকের সব পোস্ট শেষ, আলহামদুলিল্লাহ। কাল সকাল ৬টায় আবার শুরু হবে।');
+    const nxt = left[0];
+    const [h,m] = nxt.time.split(':').map(Number);
+    const diff = h*60 + m - mins;
+    const when = diff > 0 ? 'আর প্রায় ' + bn(diff) + ' মিনিট পর' : 'সময় হয়ে গেছে, তৈরি চলছে';
+    return speak('পরের পোস্ট: ' + nxt.time + ' — ' + nxt.name + '। ' + when + '। আপনার কিছু করতে হবে না।');
+  }
+
+  if(/subscriber|সাবস্ক্রাইবার|views|ভিউ|channel|চ্যানেলের অবস্থা/.test(q))
+    return speak('YouTube-এ subscriber ' + bn(DATA.subscribers ?? '—') +
+      ', মোট views ' + bn(DATA.total_views ?? '—') +
+      ', মোট video ' + bn(DATA.video_count ?? '—') + 'টা। ধীরে ধীরে বাড়ছে ইনশাআল্লাহ।');
+
+  if(/income|ইনকাম|টাকা|আয়/.test(q))
+    return speak('Income-এর রাস্তা: এক, direct client — sample ad তৈরি, reply-এর অপেক্ষায়। দুই, YouTube — প্রতিদিনের ১০ item চলছে। তিন, Pinterest pin শুরু হয়েছে। চার, LinkedIn service setup বাকি।');
+
+  if(/সময়|কয়টা বাজে|time/.test(q)){
+    const now = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Dhaka'}));
+    return speak('এখন ঢাকায় ' + bn(now.getHours()) + 'টা ' + bn(String(now.getMinutes()).padStart(2,'0')) + ' মিনিট।');
+  }
+  if(/তারিখ|date|আজ কি বার|আজ কী বার/.test(q)){
+    const now = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Dhaka'}));
+    const days = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+    return speak('আজ ' + days[now.getDay()] + ', ' + bn(now.getDate()) + ' তারিখ।');
+  }
+
+  for(const [re, url, label] of LINKS)
+    if(re.test(q)) return open(url, label);
+
+  speak('এটা আমি বুঝিনি। বলুন — "আজকের পোস্ট", "পরের পোস্ট কখন", "subscriber কত", অথবা "YouTube খোলো"। বড় কাজের জন্য Messenger-এ Muse-কে বলুন।');
+}
+
+const CHIPS = ['আজকের পোস্ট কয়টা হয়েছে?','পরের পোস্ট কখন?','Subscriber কত?',
+               'Income-এর রাস্তা কী?','YouTube খোলো','Dashboard খোলো','সাহায্য'];
+const chipsEl = document.getElementById('chips');
+CHIPS.forEach(c => {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.textContent = c;
+  b.onclick = () => handle(c);
+  chipsEl.appendChild(b);
+});
+
+document.getElementById('send').onclick = () => {
+  const v = document.getElementById('text').value;
+  document.getElementById('text').value = '';
+  handle(v);
+};
+document.getElementById('text').addEventListener('keydown', e => {
+  if(e.key === 'Enter') document.getElementById('send').click();
+});
+
+const orb = document.getElementById('orb');
+orb.onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){
+    statusEl.textContent = 'এই browser-এ voice শোনা যায় না — নিচে লিখুন বা বোতাম চাপুন।';
+    speak('দুঃখিত, এই browser-এ আমার কান নেই। নিচে লিখলেই উত্তর দেবো। Chrome-এ খুললে voice চলবে।');
+    return;
+  }
+  const rec = new SR();
+  rec.lang = 'bn-BD'; rec.interimResults = false;
+  orb.classList.add('listening');
+  statusEl.textContent = 'শুনছি… বলুন।';
+  rec.onresult = e => handle(e.results[0][0].transcript);
+  rec.onerror = () => { statusEl.textContent = 'শুনতে পাইনি — আবার চাপ দিয়ে বলুন, অথবা লিখুন।'; };
+  rec.onend = () => orb.classList.remove('listening');
+  try{ rec.start(); }catch(e){ orb.classList.remove('listening'); }
+};
+if('speechSynthesis' in window) speechSynthesis.getVoices();
+</script>
+</body>
+</html>
